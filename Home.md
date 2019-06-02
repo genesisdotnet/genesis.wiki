@@ -1,0 +1,12 @@
+# Genesis.Net
+Genesis is an extensible arbitrary code execution API. You execute a series of [GenesisCommands](https://github.com/genesisdotnet/genesis/tree/master/src/Genesis.Cli/Commands) from a console window. (or via command-line arguments) All Commands executed during the lifetime of a [GenesisContext](https://github.com/genesisdotnet/genesis/tree/master/src/Genesis/GenesisContext.cs) share the same instance during an execution.
+
+# What is a Command?
+A [GenesisCommand](https://github.com/genesisdotnet/genesis/tree/master/src/Genesis.Cli/Commands/DefaultCommand.cs) is a simple extension that performs operations on the current [GenesisContext](https://github.com/genesisdotnet/genesis/tree/master/src/Genesis/GenesisContext.cs). They have access to all loaded commands, [GenesisExecutors](https://github.com/genesisdotnet/genesis/blob/master/src/Genesis/GenesisExecutor.cs), [Configurations](https://github.com/genesisdotnet/genesis/blob/master/src/Genesis/GenesisConfiguration.cs), as well as a collection of [ObjectGraph](https://github.com/genesisdotnet/genesis/blob/master/src/Genesis/ObjectGraph.cs) objects. 
+
+> Anything attached to the session's context is available to all other commands. Yes, entirely secure and trustworthy by default 🗡 .
+
+# What is a [GenesisExecutor](https://github.com/genesisdotnet/genesis/blob/master/src/Genesis/GenesisExecutor.cs)?
+Think of a [GenesisExecutor](https://github.com/genesisdotnet/genesis/blob/master/src/Genesis/GenesisExecutor.cs) as the "do something specific" chunk of code. Here are a few things a [GenesisExecutor](https://github.com/genesisdotnet/genesis/blob/master/src/Genesis/GenesisExecutor.cs) may perform:
+* 'Populate' the main [GenesisContext.Objects](https://github.com/genesisdotnet/genesis/blob/master/src/Genesis/ObjectGraph.cs) with schema information from the [Genesis.Input.MSSqlDb](https://github.com/genesisdotnet/genesis/tree/master/src/Populators/Genesis.Input.MSSqlDB) GenesisExecutor. This is regretfully still named a Populator. Open to change!
+* Then you could run a [Genesis.Output.Poco](https://github.com/genesisdotnet/genesis/tree/master/src/Generators/Genesis.Output.Poco) Generator afterwards and it could read the [GenesisContext.Objects](https://github.com/genesisdotnet/genesis/blob/master/src/Genesis/ObjectGraph.cs) data and act accordingly. In this case, it's to write out (P)lain (o)ld (c)# (o)bject files according to what the [GenesisContext.Objects](https://github.com/genesisdotnet/genesis/blob/master/src/Genesis/ObjectGraph.cs) is populated with. (whew)
